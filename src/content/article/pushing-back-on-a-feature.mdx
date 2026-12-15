@@ -1,0 +1,114 @@
+---
+title: "Pushing back on a feature"
+url: "/article/pushing-back-on-a-feature/"
+date: "2026-12-15"
+excerpt: "A feature request is a solution, and you haven't seen the problem yet. How a customer's request for a login redirect dropdown turned into a homepage builder for everyone, and how to push back on a feature without becoming the engineer everyone routes around."
+---
+
+import Divider from '../../components/Divider.astro';
+import H2 from '../../components/articles/H2.astro';
+import H3 from '../../components/articles/H3.astro';
+import Paragraph from '../../components/articles/Paragraph.astro';
+import Emphasis from '../../components/articles/Emphasis.astro';
+import Link from '../../components/articles/Link.astro';
+import Strong from '../../components/articles/Strong.astro';
+import Blockquote from '../../components/articles/Blockquote.astro';
+import UnorderedList from '../../components/articles/UnorderedList.astro';
+import OrderedList from '../../components/articles/OrderedList.astro';
+import ListItem from '../../components/articles/ListItem.astro';
+
+export const components = {
+    a: Link,
+    h2: H2,
+    h3: H3,
+    p: Paragraph,
+    hr: Divider,
+    em: Emphasis,
+    strong: Strong,
+    blockquote: Blockquote,
+    ul: UnorderedList,
+    ol: OrderedList,
+    li: ListItem,
+};
+
+> "If you ask users what they want, they will tell you what they think they want. They don't know what they actually need because they haven't spent as much time thinking about it. That's your job."
+>
+> -- Jina Yoon, [Stop asking users what they want](https://posthog.com/newsletter/user-interviews)
+
+I read this a few weeks ago and it stuck with me. Mostly because we had a similar experience ourselves at [Kourses](https://kourses.com).
+
+In an earlier article I wrote about why [software engineers should grow into product engineers](/article/full-stack-was-never-the-whole-stack/). Part of that role is that sometimes your job is to look at a perfectly reasonable feature request and say "no, we shouldn't do that".
+
+Not because you are lazy. Not because you know better than the customer. But because a feature request is a **solution**, and you haven't seen the **problem** yet.
+
+---
+
+## What did the customer actually ask for?
+
+A Kourses customer asked for a simple dropdown where he could choose which page members land on after they log in. Like the homepage, the feed, their products, or one specific course, product or community.
+
+On paper, it's a perfect ticket. Clear scope, clear acceptance criteria, maybe a day of work. Ship it, close it, move on.
+
+But something didn't feel right.
+
+Nobody dreams about a login redirect setting. A redirect is a workaround. If you want members to skip a page, it usually means that page isn't doing its job.
+
+So instead of estimating the dropdown, we started asking questions. Why don't you want members to land on the homepage? What do they do right after login? What would you put there if you could?
+
+The real problem surfaced pretty fast:. Our **homepage wasn't flexible enough.**
+
+Kourses lets creators run courses, communities, or both. A homepage that works for a course-heavy site makes no sense for a community-first one. This customer wasn't asking to skip the homepage. He was asking for a homepage that fit his business, and the redirect was the only lever he could think of.
+
+So we didn't build the dropdown. We built a [simple homepage builder](https://kourses.com/updates/new-members-home-page-is-live/) instead. Modular blocks like Continue Learning, Latest Products, What's Happening in your communities and Meet the Members. Creators pick which blocks show, change the text and greeting, and empty blocks hide themselves.
+
+The customer got what he needed. And so did every other creator who never thought to ask.
+
+---
+
+## How do you know when to push back?
+
+Not every request deserves an interrogation. "Fix this typo" doesn't need a discovery session. But some requests smell funny, and with time you learn to recognize the smells:
+
+* **It's a setting.** Toggles, dropdowns and "let me choose" options are often a sign that the default isn't working for someone. Ask why the default is wrong before adding a way around it.
+* **It's a workaround.** Redirects, hide buttons, "skip this step". If they want to avoid something, that something is the real ticket.
+* **It's oddly specific.** "Add a button here that does exactly this." The customer has already designed the solution in their head. Your job is to rewind to the problem.
+* **It only helps one customer.** Fine sometimes. But if your product serves different types of users (like courses vs communities), a fix for one might be noise for the rest.
+* **You can't say what success looks like.** If you can't name the metric this feature should move, you don't understand the problem yet.
+
+---
+
+## What does a bad pushback look like?
+
+Before the good stuff, a quick tour of greatest (s)hits. I've heard all of these. I've probably said a couple.
+
+* **The Gatekeeper:** "I don't like this. This is stupid. I won't do it." Congrats, you're now the person PMs route around.
+* **The Silent Saboteur:** "Sure, no problem." Then the ticket sits in To Do for three sprints until everyone forgets about it.
+* **The Estimate Bomb:** "That's at least six weeks." It's a dropdown. Everyone knows it's a dropdown.
+* **The Architecture Astronaut:** "We can't add this until we rewrite the settings module." Technically true. Practically useless.
+* **The Customer Is Wrong:** "Users don't know what they want." Half right. They don't know the solution. They know their problem very well, and that's exactly what you need from them.
+
+All of these have the same flaw. They make the pushback about **you**, not about the problem.
+
+---
+
+## So how do you push back the right way?
+
+1. **Get curious, not defensive.** Start with "help me understand", not "no". Ask what they're trying to achieve, what they do today, and when this last bit them. Ask about the past, not hypotheticals. People are bad at predicting what they'd use, but great at telling you what annoyed them last Tuesday.
+2. **Restate the problem out loud.** "So the real issue is that members land on a page that doesn't fit your site?" If they say "yes, exactly", you've found it. If they correct you, even better.
+3. **Bring an alternative, not just an objection.** "No" ends the conversation. "What if we did this instead?" moves it forward. A pushback without a better option is just a complaint.
+4. **Zoom out to all users.** Ask who else has this problem in a different shape. That's how one customer's dropdown becomes a homepage builder for everyone.
+5. **Talk in outcomes and cost.** Not "I don't want to", but "this adds a setting we'll support forever and doesn't fix the homepage". PMs and founders listen to trade-offs.
+6. **Ask "what am I not seeing?"** Maybe there's a deal on the line, a deadline, or context you don't have. Pushback is a conversation, not a verdict.
+7. **Know when to commit.** If you were heard and the decision still goes the other way, build it, and build it well. You don't need to win every argument. You need to make sure the right questions were asked.
+
+---
+
+## Is pushing back really your job?
+
+If you want to be a product engineer, yes.
+
+The customer knows their pain better than anyone. But they've thought about your product for five minutes, and you live in it every day. Turning their pain into the right solution is the part only you can do.
+
+The dropdown would have taken a day. The homepage builder took longer. But it solved the actual problem, for this customer and for everyone who never asked.
+
+**Don't build what users ask for. Build what they'd ask for if they'd spent as much time thinking about it as you have.**
